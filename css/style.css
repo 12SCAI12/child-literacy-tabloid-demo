@@ -1,0 +1,447 @@
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 应用容器 */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头部样式 */
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+  font-size: 1.1em;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* 主内容区 */
+.app-main {
+  flex: 1;
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 卡片样式 */
+.el-card {
+  margin-bottom: 25px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.el-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #409eff;
+}
+
+/* 配置表单样式 */
+.config-form {
+  padding: 10px 0;
+}
+
+.config-form .el-form-item {
+  margin-bottom: 25px;
+}
+
+.config-form .el-input__wrapper {
+  box-shadow: 0 0 0 1px #dcdfe6;
+  transition: all 0.3s;
+}
+
+.config-form .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #c0c4cc;
+}
+
+.config-form .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #409eff;
+}
+
+/* 按钮样式 */
+.el-button {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.el-button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.el-button--success {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+  border: none;
+}
+
+.el-button--danger {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border: none;
+}
+
+/* 进度条区域 */
+.progress-section {
+  margin-top: 25px;
+  padding: 20px;
+  background-color: #f8f9fe;
+  border-radius: 8px;
+}
+
+.progress-section p {
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: #606266;
+}
+
+.progress-tip {
+  display: block;
+  margin-top: 10px;
+  color: #909399;
+}
+
+/* 结果展示区域 */
+.result-card {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.result-card .el-card__body {
+  padding: 30px;
+}
+
+.image-container {
+  text-align: center;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.result-image {
+  max-width: 100%;
+  max-height: 600px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.image-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #c0c4cc;
+  font-size: 1.2em;
+}
+
+.image-error .el-icon {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+/* 作品列表样式 */
+.works-card .el-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.works-card .el-table th {
+  background-color: #f5f7fa;
+  font-weight: 600;
+  color: #606266;
+}
+
+.works-card .el-table--enable-row-hover .el-table__body tr:hover > td {
+  background-color: #f5f7fa;
+}
+
+/* 帮助卡片样式 */
+.help-card {
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+.help-card .el-card__body {
+  padding: 25px;
+}
+
+.help-card .el-collapse {
+  border: none;
+}
+
+.help-card .el-collapse-item__header {
+  font-weight: 500;
+  color: #606266;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.help-card .el-collapse-item__content {
+  color: #606266;
+  line-height: 1.8;
+}
+
+.help-card a {
+  color: #409eff;
+  text-decoration: none;
+}
+
+.help-card a:hover {
+  text-decoration: underline;
+}
+
+/* 底部样式 */
+.app-footer {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 20px 15px;
+  }
+
+  .app-header h1 {
+    font-size: 2em;
+  }
+
+  .subtitle {
+    font-size: 1em;
+  }
+
+  .app-main {
+    padding: 20px 15px;
+  }
+
+  .el-card {
+    margin-bottom: 20px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .config-form .el-form-item {
+    margin-bottom: 20px;
+  }
+
+  .result-image {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.8em;
+  }
+
+  .el-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .el-button + .el-button {
+    margin-left: 0;
+  }
+
+  .el-table {
+    font-size: 0.9em;
+  }
+
+  .el-table .el-table__cell {
+    padding: 8px 5px;
+  }
+}
+
+/* 加载动画 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.generating {
+  animation: pulse 2s infinite;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Element Plus 组件自定义样式 */
+.el-form-item__label {
+  font-weight: 500;
+  color: #606266;
+}
+
+.el-input__inner {
+  font-size: 1em;
+}
+
+.el-select .el-input__inner {
+  font-size: 1em;
+}
+
+.el-progress-bar__outer {
+  background-color: #e4e7ed;
+  border-radius: 10px;
+}
+
+.el-progress-bar__inner {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.el-message {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.el-message-box {
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* 高级配置样式 */
+.el-collapse-item__content {
+  padding: 20px;
+}
+
+.vocabulary-editor,
+.prompt-editor {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.vocabulary-actions,
+.prompt-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.vocabulary-actions .el-button,
+.prompt-actions .el-button {
+  margin: 0;
+}
+
+/* 文本域样式优化 */
+.el-textarea__inner {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 折叠面板标题样式 */
+.el-collapse-item__header {
+  font-size: 14px;
+  font-weight: 500;
+  color: #606266;
+}
+
+/* 分割线样式 */
+.el-divider__text {
+  background-color: #f5f7fa;
+  padding: 0 20px;
+}
+
+.el-divider__text .el-button {
+  padding: 0;
+  font-size: 14px;
+}
+
+/* 打印样式 */
+@media print {
+  .app-header,
+  .app-footer,
+  .config-card,
+  .help-card,
+  .works-card {
+    display: none !important;
+  }
+
+  .app-main {
+    padding: 0;
+    max-width: none;
+  }
+
+  .result-card {
+    box-shadow: none;
+    margin: 0;
+  }
+
+  .result-image {
+    max-height: none;
+    box-shadow: none;
+  }
+}

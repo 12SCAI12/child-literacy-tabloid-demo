@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+  <link rel="stylesheet" href="css/style.css?v=202412141400">
+  <style>
+    .vocabulary-selector {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #dcdfe6;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .vocabulary-item {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #e4e7ed;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .vocabulary-item:hover {
+      background-color: #f5f7fa;
+      border-color: #409eff;
+    }
+
+    .vocabulary-item.selected {
+      background-color: #ecf5ff;
+      border-color: #409eff;
+    }
+
+    .vocabulary-checkbox {
+      margin-right: 10px;
+    }
+
+    .vocabulary-text {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chinese-text {
+      font-weight: 500;
+      color: #303133;
+    }
+
+    .pinyin-text {
+      color: #909399;
+      font-size: 14px;
+    }
+
+    .custom-vocabulary-input {
+      margin-top: 10px;
+    }
+
+    .preview-section {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .preview-title {
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: #606266;
+    }
+
+    .preview-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preview-item {
+      background-color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: 1px solid #dcdfe6;
+      font-size: 14px;
+    }
+
+    .image-container {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      max-height: 80vh;
+      overflow: auto;
+    }
+
+    .result-image {
+      max-width: 100%;
+      max-height: none;
+      border-radius: 8px;
+    }
+
+    .progress-details {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #606266;
+    }
+
+    .download-hint {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f0f9ff;
+      border-left: 4px solid #409eff;
+      font-size: 14px;
+      color: #606266;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <el-container class="app-container">
+      <el-header class="app-header">
+        <h1>🎨 儿童识字小报生成器</h1>
+        <p class="subtitle">为5-9岁儿童生成图文并茂的识字学习材料</p>
+      </el-header>
+
+      <el-main class="app-main">
+        <!-- 基础配置 -->
+        <el-card class="config-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>⚙️ 基础配置</span>
+            </div>
+          </template>
+
+          <el-form label-width="100px" class="config-form">
+            <el-form-item label="选择主题">
+              <el-select v-model="theme" placeholder="请选择主题" style="width: 100%" @change="onThemeChange">
+                <el-option
+                  v-for="(vocab, themeName) in vocabularies"
+                  :key="themeName"
+                  :label="themeName"
+                  :value="themeName">
+                </el-option>
+              </el-select>
+            </el-form-item>
+
+            <el-form-item label="小报标题">
+              <el-input
+                v-model="title"
+                placeholder="请输入小报标题，如：欢乐超市购物记"
+                maxlength="50"
+                show-word-limit>
+              </el-input>
+            </el-form-item>
+
+            <el-form-item label="API密钥">
+              <el-input
+                v-model="apiKey"
+                placeholder="请输入您的Nano Banana Pro API密钥"
+                type="password"
+                show-password>
+              </el-input>
+              <el-text size="small" type="info">
+                API密钥将保存在浏览器本地，不会上传到服务器
+              </el-text>
+            </el-form-item>
+          </el-form>
+        </el-card>
+
+        <!-- 词汇选择 -->
+        <el-card v-if="theme" class="config-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>📝 选择要包含的词汇（已选择 {{ selectedVocabulary.length }} 个）</span>
+              <el-button-group>
+                <el-button size="small" @click="selectAllVocabulary">全选</el-button>
+                <el-button size="small" @click="clearAllVocabulary">清空</el-button>
+              </el-button-group>
+            </div>
+          </template>
+
+          <div class="vocabulary-selector">
+            <div v-for="(word, index) in themeVocabulary" :key="index"
+                 class="vocabulary-item"
+                 :class="{selected: selectedVocabulary.includes(word)}">
+              <el-checkbox v-model="selectedVocabulary" :label="word" class="vocabulary-checkbox">
+              </el-checkbox>
+              <div class="vocabulary-text">
+                <span class="chinese-text">{{ word.split(' ')[0] }}</span>
+                <span class="pinyin-text">{{ word.split(' ').slice(1).join(' ') }}</span>
+              </div>
+            </div>
+          </div>
+
+          <el-divider>或添加自定义词汇</el-divider>
+
+          <div class="custom-vocabulary-input">
+            <el-input
+              v-model="newVocabulary"
+              placeholder="输入格式：汉字 拼音（如：苹果 píng guǒ）"
+              @keyup.enter="addCustomVocabulary">
+              <template #append>
+                <el-button @click="addCustomVocabulary">添加</el-button>
+              </template>
+            </el-input>
+          </div>
+        </el-card>
+
+        <!-- 预览选中的词汇 -->
+        <el-card v-if="selectedVocabulary.length > 0" class="preview-card" shadow="never">
+          <div class="preview-title">将要生成的词汇预览：</div>
+          <div class="preview-content">
+            <span v-for="(word, index) in selectedVocabulary" :key="index" class="preview-item">
+              {{ word }}
+            </span>
+          </div>
+        </el-card>
+
+        <!-- 高级配置 -->
+        <el-card class="config-card" shadow="hover">
+          <template #header>
+            <span>⚙️ 高级配置</span>
+          </template>
+
+          <el-form label-width="100px">
+            <el-row :gutter="20">
+              <el-col :span="8">
+                <el-form-item label="图片比例">
+                  <el-select v-model="advancedConfig.aspectRatio">
+                    <el-option label="3:4 (A4竖版)" value="3:4"></el-option>
+                    <el-option label="4:3 (A4横版)" value="4:3"></el-option>
+                    <el-option label="1:1 (正方形)" value="1:1"></el-option>
+                    <el-option label="16:9 (宽屏)" value="16:9"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="8">
+                <el-form-item label="分辨率">
+                  <el-select v-model="advancedConfig.resolution">
+                    <el-option label="2K (标准)" value="2K"></el-option>
+                    <el-option label="4K (高清)" value="4K"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="8">
+                <el-form-item label="输出格式">
+                  <el-select v-model="advancedConfig.outputFormat">
+                    <el-option label="PNG" value="png"></el-option>
+                    <el-option label="JPG" value="jpg"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+        </el-card>
+
+        <!-- 生成按钮 -->
+        <el-card class="config-card" shadow="hover">
+          <el-button
+            type="primary"
+            size="large"
+            @click="generateNews"
+            :loading="generating"
+            :disabled="!canGenerate"
+            style="width: 100%">
+            {{ generating ? '生成中...' : '开始生成小报' }}
+          </el-button>
+
+          <!-- 进度显示 -->
+          <div v-if="generating" class="progress-section">
+            <el-progress
+              :percentage="progress"
+              :status="progress === 100 ? 'success' : ''">
+            </el-progress>
+            <div class="progress-details">
+              <p>{{ progressText }}</p>
+              <p v-if="estimatedTime > 0">预计剩余时间：{{ Math.ceil(estimatedTime) }} 秒</p>
+            </div>
+          </div>
+        </el-card>
+
+        <!-- 生成结果 -->
+        <el-card v-if="imageUrl" class="result-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>✨ 生成结果</span>
+              <div>
+                <el-button type="success" @click="downloadImage">
+                  下载图片
+                </el-button>
+                <el-button @click="copyImageUrl">
+                  复制链接
+                </el-button>
+              </div>
+            </div>
+          </template>
+
+          <div class="image-container">
+            <el-image
+              :src="imageUrl"
+              :preview-src-list="[imageUrl]"
+              fit="contain"
+              class="result-image">
+              <template #error>
+                <div class="image-error">
+                  <span>😕</span>
+                  <span>图片加载失败</span>
+                </div>
+              </template>
+            </el-image>
+          </div>
+
+          <div class="download-hint">
+            💡 提示：如果下载失败，请右键点击图片选择"图片另存为"
+          </div>
+        </el-card>
+
+        <!-- 我的作品 -->
+        <el-card v-if="works.length > 0" class="works-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>📚 我的作品</span>
+              <el-button size="small" type="danger" @click="clearAllWorks">
+                清空所有
+              </el-button>
+            </div>
+          </template>
+
+          <el-table :data="works" style="width: 100%">
+            <el-table-column prop="theme" label="主题" width="120"></el-table-column>
+            <el-table-column prop="title" label="标题" show-overflow-tooltip></el-table-column>
+            <el-table-column label="创建时间" width="180">
+              <template #default="scope">
+                {{ scope.row.createdAtFormatted }}
+              </template>
+            </el-table-column>
+            <el-table-column label="操作" width="180">
+              <template #default="scope">
+                <el-button size="small" @click="viewWork(scope.row)">
+                  查看
+                </el-button>
+                <el-button size="small" type="success" @click="downloadWork(scope.row)">
+                  下载
+                </el-button>
+                <el-button size="small" type="danger" @click="deleteWork(scope.row)">
+                  删除
+                </el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+        </el-card>
+      </el-main>
+
+      <el-footer class="app-footer">
+        <p>© 2024 儿童识字小报生成器 | 让学习更有趣</p>
+      </el-footer>
+    </el-container>
+  </div>
+
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <!-- Element Plus -->
+  <script src="https://unpkg.com/element-plus"></script>
+  <!-- Axios -->
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+  <!-- 应用脚本 -->
+  <script src="assets/vocabularies.js?v=202412141400"></script>
+  <script src="js/prompt.js?v=202412141400"></script>
+  <script src="js/api.js?v=202412141400"></script>
+  <script src="js/utils.js?v=202412141400"></script>
+  <script src="js/app.js?v=202412141400"></script>
+</body>
+</html>
